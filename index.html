@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<head>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+  <meta name="theme-color" content="#FF7A00">
+
+  <meta charset="UTF-8">
+  <title>ADM • Vem Comigo</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="login-page">
+
+  <!-- ================= LOGIN ADM ================= -->
+  <form class="login-box" onsubmit="loginReal(event)">
+    <h1>Vem Comigo</h1>
+    <p>Painel Administrativo</p>
+
+    <input type="email" placeholder="Email" required>
+    <input type="password" placeholder="Senha" required>
+
+    <button type="submit">Entrar</button>
+  </form>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/admin.js"></script>
+
+
+</body>
+</html>

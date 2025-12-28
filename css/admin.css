@@ -1,0 +1,428 @@
+/* =====================================================
+   VEM COMIGO - ADMIN DASHBOARD
+   CSS GLOBAL (MOBILE FIRST)
+   ===================================================== */
+
+:root {
+  --laranja: #ff7a00;
+  --azul: #0b5ed7;
+  --cinza-bg: #f4f6f8;
+  --cinza-borda: #e0e0e0;
+  --texto: #222;
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background: var(--cinza-bg);
+  color: var(--texto);
+  min-height: 100vh;
+}
+
+/* =====================================================
+   HEADER ADM - VEM COMIGO
+===================================================== */
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #eee;
+}
+
+.admin-header h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: bold;
+  color: #ff7a18; /* LARANJA VEM COMIGO */
+}
+
+/* botão sair */
+.logout-btn {
+  background: none;
+  border: none;
+  color: #1e88e5; /* AZUL */
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+header .logo {
+  font-weight: 700;
+  color: var(--laranja);
+}
+
+header .logout {
+  font-size: 14px;
+  color: var(--azul);
+}
+
+/* CONTEÚDO */
+main {
+  padding: 72px 16px 88px;
+}
+
+.page-title {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+/* CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid var(--cinza-borda);
+}
+
+.card h3 {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--azul);
+}
+
+/* MENU INFERIOR */
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: #fff;
+  border-top: 1px solid var(--cinza-borda);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 1000;
+}
+
+nav a {
+  text-decoration: none;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #666;
+}
+
+nav a.active {
+  color: var(--laranja);
+  font-weight: 600;
+}
+/* =====================================================
+   FORMULÁRIOS E BOTÕES
+   ===================================================== */
+
+label {
+  display: block;
+  font-size: 13px;
+  margin: 12px 0 4px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--cinza-borda);
+  font-size: 14px;
+}
+
+.btn-primary {
+  margin-top: 16px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--laranja);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+}
+/* =====================================================
+   TEXTAREA
+   ===================================================== */
+
+textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--cinza-borda);
+  font-size: 14px;
+  resize: vertical;
+}
+/* =====================================================
+   LOGIN ADM - VEM COMIGO
+===================================================== */
+
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff7a18, #1e88e5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+}
+
+.login-box {
+  background: #ffffff;
+  width: 100%;
+  max-width: 360px;
+  padding: 32px 24px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  text-align: center;
+}
+
+.login-box h1 {
+  margin: 0;
+  font-size: 28px;
+  color: #ff7a18;
+}
+
+.login-box p {
+  margin: 8px 0 24px;
+  color: #555;
+  font-size: 14px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+}
+
+.login-box input:focus {
+  outline: none;
+  border-color: #1e88e5;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 14px;
+  background: #ff7a18;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-box button:hover {
+  background: #e56a10;
+}
+/* =====================================================
+   BOTÃO SAIR - HEADER ADM
+===================================================== */
+
+.logout-btn {
+  background: transparent;
+  border: none;
+  color: #1e88e5;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.logout-btn:hover {
+  text-decoration: underline;
+}
+/* =====================================================
+   BREADCRUMBS - ADM
+===================================================== */
+
+.breadcrumbs {
+  padding: 10px 20px;
+  font-size: 13px;
+  background: #fafafa;
+  border-bottom: 1px solid #eee;
+}
+
+.breadcrumbs a {
+  color: #1e88e5; /* azul */
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.breadcrumbs span {
+  color: #999;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+/* =====================================================
+   CARDS CLICÁVEIS - DASHBOARD
+===================================================== */
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  padding: 20px;
+}
+
+.dashboard-card {
+  display: block;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px;
+  text-decoration: none;
+  color: #333;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dashboard-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: #ff7a18; /* laranja */
+}
+
+.dashboard-card p {
+  margin: 0;
+  font-size: 13px;
+  color: #666;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+/* =====================================================
+   USUÁRIOS - LISTAGEM
+===================================================== */
+
+.users-section {
+  padding: 20px;
+}
+
+#searchUser {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+.users-table th,
+.users-table td {
+  padding: 14px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.users-table th {
+  background: #f7f7f7;
+  color: #555;
+}
+
+.users-table tr:not(:last-child) {
+  border-bottom: 1px solid #eee;
+}
+
+
+
+/* =====================================================
+   BOTÕES PARA BANNERS
+===================================================== */
+.btn {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.btn-blue {
+  background-color: #1e88e5;
+  color: white;
+}
+
+.btn-red {
+  background-color: #e53935;
+  color: white;
+}
+
+.btn-green {
+  background-color: #43a047;
+  color: white;
+}
+
+.btn-orange {
+  background-color: #ff7a00;
+  color: white;
+}
+
+.btn-primary {
+  background-color: #ff7a00;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  background-color: #e56a00;
+}
+
+/* FORMULÁRIOS */
+input, select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  font-size: 14px;
+}

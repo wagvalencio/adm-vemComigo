@@ -1,0 +1,56 @@
+<!-- =====================================================
+     VEM COMIGO - ADMIN
+     VIAGENS
+     ===================================================== -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viagens • ADM</title>
+
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/admin.js?v=123"></script>
+
+<script>
+  carregarViagens();
+</script>
+
+<header class="admin-header">
+  <h1>Vem Comigo • ADM</h1>
+  <button class="logout-btn" onclick="logout()">Sair</button>
+</header>
+
+<!-- ================= BREADCRUMBS ================= -->
+<div class="breadcrumbs">
+  <a href="dashboard.html">Dashboard</a>
+  <span> &gt; Viagens</span>
+</div>
+
+<main>
+  <h1 class="page-title">Viagens</h1>
+
+  <!-- ================= LISTA DE VIAGENS ================= -->
+  <section style="margin-top:16px">
+    <h3>Viagens cadastradas</h3>
+<div id="lista-viagens">
+  <p id="debug-msg">Inicializando...</p>
+</div>
+  </section>
+</main>
+
+<nav>
+  <a href="dashboard.html">📊<span>Dashboard</span></a>
+  <a href="viagens.html" class="active">🚗<span>Viagens</span></a>
+  <a href="banners.html">🖼️<span>Banners</span></a>
+  <a href="notificacoes.html">🔔<span>Notificações</span></a>
+  <a href="usuarios.html">👥<span>Usuários</span></a>
+</nav>
+
+</body>
+</html>

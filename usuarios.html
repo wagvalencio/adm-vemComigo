@@ -1,0 +1,97 @@
+<!-- =====================================================
+     VEM COMIGO - ADMIN
+     USUÁRIOS (COM PESQUISA)
+     ===================================================== -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usuários • ADM</title>
+
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/admin.js"></script>
+
+<script>
+  carregarUsuarios();
+</script>
+
+
+<header class="admin-header">
+  <h1>Vem Comigo • ADM</h1>
+
+<button class="logout-btn" onclick="logout()">Sair</button>
+
+</header>
+
+<!-- ================= BREADCRUMBS ================= -->
+<div class="breadcrumbs">
+  <a href="dashboard.html">Dashboard</a>
+  <span> &gt; Usuários</span>
+</div>
+<main>
+  <h1 class="page-title">Usuários</h1>
+<section class="card">
+  <h3>Filtro</h3>
+
+  <label>Tipo de usuário</label>
+  <select id="filtroTipo" onchange="filtrarUsuarios()">
+    <option value="todos">Todos</option>
+    <option value="motorista">Motoristas</option>
+    <option value="passageiro">Passageiros</option>
+  </select>
+
+<label>Pesquisar usuário</label>
+<div style="display:flex; gap:8px;">
+  <input
+    type="text"
+    id="buscarUsuarioAdm"
+    placeholder="Nome ou email do usuário"
+  />
+  <button
+    class="btn btn-blue"
+    onclick="buscarUsuariosAdm()"
+  >
+    Buscar
+  </button>
+</div>
+
+</section>
+
+<!-- ================= LISTA DE USUÁRIOS ================= -->
+<section class="users-section">
+
+  <table class="users-table">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>id</th>
+        <th>Tipo</th>
+      </tr>
+    </thead>
+
+    <tbody id="lista-usuarios">
+      <tr>
+        <td colspan="3">Carregando usuários...</td>
+      </tr>
+    </tbody>
+  </table>
+
+</section>
+</main>
+
+<nav>
+  <a href="dashboard.html">📊<span>Dashboard</span></a>
+  <a href="viagens.html">🚗<span>Viagens</span></a>
+  <a href="banners.html">🖼️<span>Banners</span></a>
+  <a href="notificacoes.html">🔔<span>Notificações</span></a>
+  <a href="usuarios.html" class="active">👥<span>Usuários</span></a>
+</nav>
+
+</body>
+</html>

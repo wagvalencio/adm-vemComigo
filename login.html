@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login • ADM</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="login-page">
+
+  <div class="login-container">
+    <h1>Vem Comigo • ADM</h1>
+
+    <div class="login-card">
+      <label>
+        Email
+        <input type="email" id="login-email" placeholder="admin@email.com" />
+      </label>
+
+      <label>
+        Senha
+        <input type="password" id="login-password" placeholder="••••••••" />
+      </label>
+
+      <button onclick="handleLoginAdm()" class="btn btn-blue full">
+        Entrar
+      </button>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/auth.js"></script>
+
+</body>
+</html>

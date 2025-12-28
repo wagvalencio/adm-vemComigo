@@ -1,0 +1,73 @@
+<!-- =====================================================
+     VEM COMIGO - ADMIN
+     DASHBOARD
+     ===================================================== -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vem Comigo • ADM</title>
+
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body data-page="dashboard">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/admin.js"></script>
+
+
+<header class="admin-header">
+  <h1>Vem Comigo • ADM</h1>
+
+  <button class="logout-btn" onclick="logout()">
+    Sair
+  </button>
+</header>
+
+<!-- ================= BREADCRUMBS ================= -->
+<div class="breadcrumbs">
+  <span>Dashboard</span>
+</div>
+
+<main>
+  <h1 class="page-title">Dashboard</h1>
+
+<!-- ================= CARDS DASHBOARD ================= -->
+<section class="dashboard-cards">
+
+  <a href="usuarios.html" class="dashboard-card">
+    <h3>Usuários</h3>
+    <p>Gerenciar usuários cadastrados</p>
+  </a>
+
+  <a href="viagens.html" class="dashboard-card">
+    <h3>Viagens</h3>
+    <p>Ver e moderar viagens</p>
+  </a>
+
+  <a href="banners.html" class="dashboard-card">
+    <h3>Banners</h3>
+    <p>Gerenciar banners de publicidade</p>
+  </a>
+
+  <a href="notificacoes.html" class="dashboard-card">
+    <h3>Notificações</h3>
+    <p>Enviar push e avisos</p>
+  </a>
+
+</section>
+
+</main>
+
+<nav>
+  <a href="dashboard.html" class="active">📊<span>Dashboard</span></a>
+  <a href="viagens.html">🚗<span>Viagens</span></a>
+  <a href="banners.html">🖼️<span>Banners</span></a>
+  <a href="notificacoes.html">🔔<span>Notificações</span></a>
+  <a href="usuarios.html">👥<span>Usuários</span></a>
+</nav>
+
+</body>
+</html>

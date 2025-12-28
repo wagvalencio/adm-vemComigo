@@ -1,0 +1,89 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f4f6f8;
+}
+
+/* TOPO */
+.topbar {
+  height: 56px;
+  background: #0f2a44;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.topbar h1 {
+  font-size: 18px;
+  margin-left: 12px;
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* MENU */
+.sidebar {
+  position: fixed;
+  top: 56px;
+  left: -240px;
+  width: 240px;
+  height: calc(100% - 56px);
+  background: #122f4d;
+  color: #fff;
+  padding: 16px;
+  transition: left 0.3s;
+  z-index: 1000;
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+.sidebar h2 {
+  margin-bottom: 20px;
+  font-size: 20px;
+  color: #ff7a00;
+}
+
+.sidebar nav a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 0;
+}
+
+.sidebar nav a.logout {
+  color: #ff7a00;
+}
+
+/* CONTEÚDO */
+.content {
+  padding: 16px;
+  margin-top: 56px;
+}
+
+/* DESKTOP */
+@media (min-width: 768px) {
+  .sidebar {
+    left: 0;
+  }
+
+  .menu-btn {
+    display: none;
+  }
+
+  .content {
+    margin-left: 240px;
+  }
+}

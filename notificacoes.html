@@ -1,0 +1,82 @@
+<!-- =====================================================
+     VEM COMIGO - ADMIN
+     NOTIFICAÇÕES PUSH
+     ===================================================== -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notificações • ADM</title>
+
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/admin.js"></script>
+
+
+<header class="admin-header">
+  <h1>Vem Comigo • ADM</h1>
+
+  <button class="logout-btn" onclick="logout()">
+    Sair
+  </button>
+</header>
+
+<!-- ================= BREADCRUMBS ================= -->
+<div class="breadcrumbs">
+  <a href="dashboard.html">Dashboard</a>
+  <span> &gt; Notificações</span>
+</div>
+
+<main>
+  <h1 class="page-title">Notificações</h1>
+
+  <!-- FORMULÁRIO DE ENVIO -->
+  <section class="card">
+    <h3>Enviar notificação</h3>
+
+<label>Título</label>
+<input id="notif-titulo" type="text" placeholder="Ex: Nova viagem disponível" />
+
+<label>Mensagem</label>
+<textarea id="notif-mensagem" placeholder="Escreva a mensagem da notificação"></textarea>
+
+<label>Destino</label>
+<select id="notif-destino">
+  <option value="todos">Todos os usuários</option>
+  <option value="motoristas">Somente motoristas</option>
+  <option value="passageiros">Somente passageiros</option>
+</select>
+
+<button class="btn-primary" onclick="enviarNotificacao()">
+  Enviar Notificação
+</button>
+
+
+  </section>
+
+  <!-- HISTÓRICO -->
+<section style="margin-top:16px">
+  <h3>Histórico</h3>
+  <div id="lista-notificacoes">
+    <p>Carregando notificações...</p>
+  </div>
+</section>
+
+
+</main>
+
+<nav>
+  <a href="dashboard.html">📊<span>Dashboard</span></a>
+  <a href="viagens.html">🚗<span>Viagens</span></a>
+  <a href="banners.html">🖼️<span>Banners</span></a>
+  <a href="notificacoes.html" class="active">🔔<span>Notificações</span></a>
+  <a href="usuarios.html">👥<span>Usuários</span></a>
+</nav>
+
+</body>
+</html>

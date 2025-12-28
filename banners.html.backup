@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banners • ADM Vem Comigo</title>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/admin.js"></script>
+
+<header class="admin-header">
+  <h1>Vem Comigo • ADM</h1>
+  <button class="logout-btn" onclick="logout()">Sair</button>
+</header>
+
+<div class="breadcrumbs">
+  <a href="dashboard.html">Dashboard</a>
+  <span> &gt; Banners</span>
+</div>
+
+<main>
+  <h1 class="page-title">Banners</h1>
+
+  <!-- FORMULÁRIO PARA NOVO BANNER -->
+  <section class="card" id="form-banner-container">
+    <h3>Novo Banner</h3>
+
+    <label for="banner-titulo-form">Título</label>
+    <input type="text" id="banner-titulo-form" placeholder="Ex: Promoção Especial" />
+
+    <label for="banner-link-form">Link</label>
+    <input type="text" id="banner-link-form" placeholder="https://..." />
+
+    <label>Envie uma imagem local:</label>
+    <input type="file" id="banner-imagem-file-form" accept="image/*" />
+
+    <label for="banner-status-form">Status</label>
+    <select id="banner-status-form">
+      <option value="true">Ativo</option>
+      <option value="false">Inativo</option>
+    </select>
+
+    <button class="btn-primary" onclick="criarBanner()">Salvar Banner</button>
+    
+    <!-- Botão de teste -->
+    <input type="file" id="testeFile">
+    <button onclick="testeUpload()">Testar Upload</button>
+  </section>
+
+  <!-- LISTA DE BANNERS -->
+  <section style="margin-top:16px">
+    <h3>Banners cadastrados</h3>
+    <div id="lista-banners">
+      <p>Carregando banners...</p>
+    </div>
+  </section>
+
+</main>
+
+<nav>
+  <a href="dashboard.html">📊<span>Dashboard</span></a>
+  <a href="viagens.html">🚗<span>Viagens</span></a>
+  <a href="banners.html" class="active">🖼️<span>Banners</span></a>
+  <a href="notificacoes.html">🔔<span>Notificações</span></a>
+  <a href="usuarios.html">👥<span>Usuários</span></a>
+</nav>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Fundo laranja com cantos arredondados -->
+  <rect x="5" y="5" width="90" height="90" rx="18" ry="18" fill="#FF7A00"/>
+
+  <!-- Sombra leve para efeito 3D -->
+  <text x="50" y="62"
+        text-anchor="middle"
+        font-size="42"
+        font-weight="700"
+        font-family="Arial, Helvetica, sans-serif"
+        fill="#000000"
+        opacity="0.25"
+        transform="translate(2,2)">
+    VC
+  </text>
+
+  <!-- Texto principal -->
+  <text x="50" y="62"
+        text-anchor="middle"
+        font-size="42"
+        font-weight="700"
+        font-family="Arial, Helvetica, sans-serif"
+        fill="#FFFFFF">
+    VC
+  </text>
+</svg>

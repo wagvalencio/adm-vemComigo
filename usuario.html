@@ -1,0 +1,145 @@
+<!-- =====================================================
+     VEM COMIGO - ADMIN
+     DETALHES DO USUÁRIO
+     ===================================================== -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usuário • ADM</title>
+
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/admin.js"></script>
+
+
+<header class="admin-header">
+  <h1>Vem Comigo • ADM</h1>
+  <button class="logout-btn" onclick="logout()">Sair</button>
+</header>
+
+<!-- ================= BREADCRUMBS ================= -->
+<div class="breadcrumbs">
+  <a href="dashboard.html">Dashboard</a>
+  <span> &gt; </span>
+  <a href="usuarios.html">Usuários</a>
+  <span> &gt; Detalhes</span>
+</div>
+
+<main>
+  <h1 class="page-title">Detalhes do usuário</h1>
+
+  <section class="card" id="user-details">
+    <p>Carregando usuário...</p>
+  </section>
+
+  <a href="usuarios.html" class="btn btn-blue">← Voltar</a>
+</main>
+
+<nav>
+  <a href="dashboard.html">📊<span>Dashboard</span></a>
+  <a href="viagens.html">🚗<span>Viagens</span></a>
+  <a href="banners.html">🖼️<span>Banners</span></a>
+  <a href="notificacoes.html">🔔<span>Notificações</span></a>
+  <a href="usuarios.html" class="active">👥<span>Usuários</span></a>
+</nav>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  carregarUsuario();
+});
+
+/* =====================================================
+   ALTERAR STATUS DE BLOQUEIO DO USUÁRIO – ADM
+===================================================== */
+async function alternarBloqueioUsuario(userId, bloquear) {
+  try {
+    const { error } = await supabase
+      .from('profiles')
+      .update({ bloqueado: bloquear })
+      .eq('id', userId);
+
+    if (error) throw error;
+
+    alert(bloquear
+      ? 'Usuário bloqueado com sucesso'
+      : 'Usuário desbloqueado com sucesso');
+
+    carregarUsuario();
+  } catch (e) {
+    alert('Erro ao alterar status: ' + e.message);
+  }
+}
+
+/* =====================================================
+   CARREGAR USUÁRIO POR ID
+===================================================== */
+async function carregarUsuario() {
+  const container = document.getElementById('user-details');
+  const params = new URLSearchParams(window.location.search);
+  const userId = params.get('id');
+
+  if (!userId) {
+    container.innerHTML = '<p>ID do usuário não informado.</p>';
+    return;
+  }
+
+  container.innerHTML = '<p>Carregando usuário...</p>';
+
+  try {
+    const { data, error } = await supabase
+      .from('admin_users_view')
+      .select('*')
+      .eq('id', userId)
+      .single();
+
+    if (error || !data) throw error;
+
+    container.innerHTML = `
+      <p><strong>Email:</strong> ${data.email}</p>
+      <p><strong>Cadastrado em:</strong> ${new Date(data.user_created_at).toLocaleDateString()}</p>
+
+      <hr>
+
+      <p>
+        <strong>Status:</strong>
+        ${data.bloqueado
+          ? '<span style="color:red">Bloqueado</span>'
+          : '<span style="color:green">Ativo</span>'}
+      </p>
+
+      <button
+        class="btn ${data.bloqueado ? 'btn-blue' : 'btn-red'}"
+        onclick="alternarBloqueioUsuario('${data.id}', ${!data.bloqueado})">
+        ${data.bloqueado ? 'Desbloquear usuário' : 'Bloquear usuário'}
+      </button>
+
+      <hr>
+
+      <p><strong>Nome:</strong> ${data.nome || '-'}</p>
+      <p><strong>Telefone:</strong> ${data.telefone || '-'}</p>
+      <p><strong>Role:</strong> ${data.role || 'user'}</p>
+      <p><strong>Motorista:</strong> ${data.is_motorista ? 'Sim' : 'Não'}</p>
+      <p><strong>CPF:</strong> ${data.cpf || '-'}</p>
+      <p><strong>Data de nascimento:</strong> ${data.data_nascimento || '-'}</p>
+      <p><strong>Avaliação:</strong> ${data.avaliacao ?? '-'}</p>
+      <p><strong>Veículo:</strong>
+        ${data.veiculo_modelo
+          ? `${data.veiculo_modelo} (${data.veiculo_placa || '-'})`
+          : '-'}
+      </p>
+    `;
+  } catch (e) {
+    container.innerHTML = '<p>Erro ao carregar usuário.</p>';
+    alert('Erro: ' + e.message);
+  }
+}
+</script>
+
+</body>
+</html>
